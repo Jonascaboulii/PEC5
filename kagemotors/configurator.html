@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,16 +9,18 @@
     <link rel="stylesheet" href="css/main.css">
     <script src="js/main.js" defer></script>
     <meta property="og:title" content="Kage Motors — JDM Legends & Custom Builds">
-    <meta property="og:description" content="Explore iconic Japanese sports cars, customize your build, and discover the night street culture.">
+    <meta property="og:description"
+        content="Explore iconic Japanese sports cars, customize your build, and discover the night street culture.">
     <meta property="og:image" content="images/hero-home.jpg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kagemotors.com">
 </head>
-<body>
-     <header class="header vidrio">
 
-       <img class="logo" src="images/logo.png" alt="Kage Motors Logo">
-       <label class="header__hamburguesa" for="menu-toggle">☰</label>
+<body>
+    <header class="header vidrio vidrio--sinborde ">
+
+        <img class="logo" src="images/logo.png" alt="Kage Motors Logo">
+        <label class="header__hamburguesa" for="menu-toggle">☰</label>
         <input class="header__check" type="checkbox" id="menu-toggle">
         <!--EL label es el boton de las 3 raytias basicamente
         sabemos que en el label, al darle en el for, el mismo id del input
@@ -26,31 +29,32 @@
         se pone tilde-->
         <nav class="header__nav">
             <ul class="header__lista">
-                <li class="header__item"><a href="index.html"> HOME </a></li> <!--BEM, por que nosotros queremos que la pagina que este activa, en el header, aparezca en cyan. Entonces por eso el modificador que es -- por que todos comparten la misma clase, pero despues en el css, este va a ser el unico que va a estar en cyan. y se va a aplicar en todas las paginas-->
+                <li class="header__item"><a href="index.html"> HOME </a></li>
+                <!--BEM, por que nosotros queremos que la pagina que este activa, en el header, aparezca en cyan. Entonces por eso el modificador que es -- por que todos comparten la misma clase, pero despues en el css, este va a ser el unico que va a estar en cyan. y se va a aplicar en todas las paginas-->
                 <li class="header__item"><a href="models.html"> MODELS </a></li>
                 <li class="header__item header__item--active"><a href="configurator.html"> CONFIGURATOR </a></li>
                 <li class="header__item"><a href="showroom.html"> SHOWROOM </a></li>
                 <li class="header__item header__item--contacto"><a href="contact.html"> GET IN TOUCH連絡 </a></li>
             </ul>
         </nav>
-               
-           
-      
-      
+
+
+
+
     </header>
 
-     <div class="reproductor vidrio vidrio--sinborde">
+    <div class="reproductor vidrio vidrio--sinborde">
         <label class="reproductor__hider" for="rep-toggle">▼</label>
         <input class="reproductor__check" type="checkbox" id="rep-toggle">
 
         <audio id='audio' src='audio/callme_nrt.mp3'></audio>
-     <!--<div id="playList"></div> -->
+        <!--<div id="playList"></div> -->
         <div id="trackName"></div>
         <div class="centro">
             <div class="botones">
-                <button id='previousSong' class="musicbutton" >⏮</button>
-                <button id='playButton' class="musicbutton" >▶</button>
-                <button id='nextSong' class="musicbutton" >⏭</button>
+                <button id='previousSong' class="musicbutton">⏮</button>
+                <button id='playButton' class="musicbutton">▶</button>
+                <button id='nextSong' class="musicbutton">⏭</button>
             </div>
             <input type='range' id="status" min="0" max="1" step="0.001" value="0">
         </div>
@@ -60,115 +64,236 @@
         </div>
 
 
-        
+
     </div>
 
     <main>
 
         <section class="hero hero--configurator">
-            <h1 class="kanji kanji--cyan">影</h1>
-            <img class="auto auto--config" src="images/GrayProbando3.png">
+            <h1 class="kanji kanji--config">影</h1>
+            <img id="imagenauto" class="auto auto--config" src="images/gray.webp">
+            <img id="imagendecals" class="auto auto--config" src="">
+            <img id="imagenwheels" class="auto auto--config" src="images/classic.webp">
+            <!--<img id="imagenacabado" class="auto auto--config" src="">
+            <img id="imagenaero" class="auto auto--config" src="">-->
+
             <article class="ficha ficha--configurator vidrio">
                 <nav class="pestanas">
-                    <button class="pestanas__boton" type="button">MODELS</button>
-                    <button class="pestanas__boton pestanas__boton--active" type="button">PAINT</button>
-                    <button class="pestanas__boton" type="button">WHEELS</button>
-                    <button class="pestanas__boton" type="button">AERO</button>
-                    <button class="pestanas__boton" type="button">DECALS</button>
+                    <!--Data-"algo" es un atributo que nosotros le podemos poner,
+                    pero que no cambia ni afecta nada, simplemente, lo podemos llamar
+                    despues en js-->
+                    <button class="pestanas__boton" type="button" data-panel="models">MODELS</button>
+                    <button class="pestanas__boton pestanas__boton--active" type="button" data-panel="paint">PAINT</button>
+                    <button class="pestanas__boton" type="button" data-panel="wheels">WHEELS</button>
+                    <button class="pestanas__boton" type="button" data-panel="aero">AERO</button>
+                    <button class="pestanas__boton" type="button" data-panel="decals">DECALS</button>
                 </nav>
 
-                <section class="opciones">
-                    <h2 class="opciones__titulo">COLOR 色</h2>
-                    <div class="opciones__grupo">
-                        <label class="muestra"><!--Usamos label ya que vamos a usar input, por que? Por que queremos usar el type radio
-                            de input, que es el tipico ciruclito checkbox y como justamente esto son botones también lo vamos a aprovechar
-                            y le vamos a cambiar el estilo para que la opacidad sea 0 y poner nuestro circulo  como queremos
-                            y como sabemos label e input estan conectados, en este caso, como input esta dentro de label,
-                            al hacerle click en la etiqueta ya automaticamente tambien funciona-->
-                            <input class="muestra__input" type="radio" name="color" value="magenta"><!--Le ponemos name="color a todos
-                            ya que eso va a ser que al marcar uno, se desmarquen los demas tambien, y el value="magenta" lo vamos a usar
-                            eventualmente en el js-->
-                            <span class="muestra__circulo muestra__circulo--magenta"></span> <!--este basicamente vendria siendo nuestro
-                            circulo dibujado, uno la forma y el otro el modificador de su color-->
-                            <span class="muestra__nombre">MAGENTA</span>
-                        </label>
-                        <label class="muestra">
-                            <input class="muestra__input" type="radio" name="color" value="cyan">
-                            <span class="muestra__circulo muestra__circulo--cyan"></span>
-                            <span class="muestra__nombre">CYAN</span>
-                        </label>
-                        <label class="muestra">
-                            <input class="muestra__input" type="radio" name="color" value="yellow">
-                            <span class="muestra__circulo muestra__circulo--yellow"></span>
-                            <span class="muestra__nombre">YELLOW</span>
-                        </label>
-                        <label class="muestra">
-                            <input class="muestra__input" type="radio" name="color" value="red">
-                            <span class="muestra__circulo muestra__circulo--red"></span>
-                            <span class="muestra__nombre">RED</span>
-                        </label>
-                        <label class="muestra">
-                            <input class="muestra__input" type="radio" name="color" value="blue">
-                            <span class="muestra__circulo muestra__circulo--blue"></span>
-                            <span class="muestra__nombre">BLUE</span>
-                        </label>
-                        <label class="muestra">
-                            <input class="muestra__input" type="radio" name="color" value="green">
-                            <span class="muestra__circulo muestra__circulo--green"></span>
-                            <span class="muestra__nombre">GREEN</span>
-                        </label>
-                        <label class="muestra">
-                            <input class="muestra__input" type="radio" name="color" value="white">
-                            <span class="muestra__circulo muestra__circulo--white"></span>
-                            <span class="muestra__nombre">WHITE</span>
-                        </label>
-                        <label class="muestra">
-                            <input class="muestra__input" type="radio" name="color" value="gray">
-                            <span class="muestra__circulo muestra__circulo--gray"></span>
-                            <span class="muestra__nombre">GRAY</span>
-                        </label>
-                        <label class="muestra">
-                            <input class="muestra__input" type="radio" name="color" value="black">
-                            <span class="muestra__circulo muestra__circulo--black"></span>
-                            <span class="muestra__nombre">BLACK</span>
-                        </label>
-                    </div>
-                </section>
+                <!--Entonces acá en cada div correspondiente a cada 
+                panel de cada pestaña, le ponemos el mismo data-panel-->
+                <div class="panel" data-panel="paint">
 
-                <section class="opciones">
-                    <h2 class="opciones__titulo">FINISH 質感</h2>
-                    <div class="opciones__grupo">
-                        <label class="muestra"> 
-                            <input class="muestra__input" type="radio" name="acabado" value="matte">
-                            <span class="muestra__circulo muestra__circulo--matte"></span>
-                            <span class="muestra__nombre">MATTE</span>
-                        </label>
-                        <label class="muestra">
-                            <input class="muestra__input" type="radio" name="acabado" value="metallic">
-                            <span class="muestra__circulo muestra__circulo--metallic"></span>
-                            <span class="muestra__nombre">METALLIC</span>
-                        </label>
-                        <label class="muestra">
-                            <input class="muestra__input" type="radio" name="acabado" value="glossy">
-                            <span class="muestra__circulo muestra__circulo--glossy"></span>
-                            <span class="muestra__nombre">GLOSSY</span>
-                        </label>
-                    </div>
-                </section>
+                    <section class="opciones">
+                        <h2 class="opciones__titulo">COLOR 色</h2>
+                        <div class="opciones__grupo">
+                            <label class="muestra"><!--Usamos label ya que vamos a usar input, por que? Por que queremos usar el type radio
+                                de input, que es el tipico ciruclito checkbox y como justamente esto son botones también lo vamos a aprovechar
+                                y le vamos a cambiar el estilo para que la opacidad sea 0 y poner nuestro circulo  como queremos
+                                y como sabemos label e input estan conectados, en este caso, como input esta dentro de label,
+                                al hacerle click en la etiqueta ya automaticamente tambien funciona-->
+                                <input class="muestra__input" type="radio" name="color" value="magenta"><!--Le ponemos name="color a todos
+                                ya que eso va a ser que al marcar uno, se desmarquen los demas tambien, y el value="magenta" lo vamos a usar
+                                eventualmente en el js-->
+                                <span class="muestra__circulo muestra__circulo--magenta"></span> <!--este basicamente vendria siendo nuestro
+                                circulo dibujado, uno la forma y el otro el modificador de su color-->
+                                <span class="muestra__nombre">MAGENTA</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="color" value="cyan">
+                                <span class="muestra__circulo muestra__circulo--cyan"></span>
+                                <span class="muestra__nombre">CYAN</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="color" value="yellow">
+                                <span class="muestra__circulo muestra__circulo--yellow"></span>
+                                <span class="muestra__nombre">YELLOW</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="color" value="red">
+                                <span class="muestra__circulo muestra__circulo--red"></span>
+                                <span class="muestra__nombre">RED</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="color" value="blue">
+                                <span class="muestra__circulo muestra__circulo--blue"></span>
+                                <span class="muestra__nombre">BLUE</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="color" value="green">
+                                <span class="muestra__circulo muestra__circulo--green"></span>
+                                <span class="muestra__nombre">GREEN</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="color" value="white">
+                                <span class="muestra__circulo muestra__circulo--white"></span>
+                                <span class="muestra__nombre">WHITE</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="color" value="gray">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">GRAY</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="color" value="black">
+                                <span class="muestra__circulo muestra__circulo--black"></span>
+                                <span class="muestra__nombre">BLACK</span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="opciones">
+                        <h2 class="opciones__titulo">FINISH 質感</h2>
+                        <div class="opciones__grupo">
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="acabado" value="matte">
+                                <span class="muestra__circulo muestra__circulo--matte"></span>
+                                <span class="muestra__nombre">MATTE</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="acabado" value="metallic">
+                                <span class="muestra__circulo muestra__circulo--metallic"></span>
+                                <span class="muestra__nombre">METALLIC</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="acabado" value="glossy">
+                                <span class="muestra__circulo muestra__circulo--glossy"></span>
+                                <span class="muestra__nombre">GLOSSY</span>
+                            </label>
+                        </div>
+                    </section>
+
+                </div>
+                <!--Al ponerle hidden, hacemos que arraque ya  apagado-->
+                <div class="panel" data-panel="wheels" hidden>
+                    <section class="opciones">
+                        <h3 class="opciones__titulo">WHEELS</h3>
+                        <div class="opciones__grupo">
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="ruedas" value="classic" checked>
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">CLASSIC</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="ruedas" value="sport">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">SPORT</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="ruedas" value="drift">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">DRIFT</span>
+                            </label>
+                        </div>
+                    </section>
+                </div>
+                
+                <div class="panel" data-panel="models" hidden>
+                     <section class="opciones">
+                        <h3 class="opciones__titulo">MODELS</h3>
+                          <div class="opciones__grupo">
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="models" value="nissan" checked>
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">Nissan Skyline GT-R</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="models" value="toyota">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">Toyota Supra MK-4</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="models" value="mazda">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">Mazda RX-7</span>
+                            </label>
+                        </div>
+                     </section>
+                </div>
+                <div class="panel" data-panel="aero" hidden>
+                     <section class="opciones">
+                        <h3 class="opciones__titulo">AERO</h3>
+                        <div class="opciones__grupo">
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="aero" value="none" checked>
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">NONE</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="aero" value="series">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">SERIES</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="aero" value="gt">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">GT</span>
+                            </label>
+                        </div>
+                     </section>
+                </div>
+                <div class="panel" data-panel="decals" hidden>
+                     <section class="opciones">
+                        <h3 class="opciones__titulo">DECALS</h3>
+                        <div class="opciones__grupo">
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="decals" value="none" checked>
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">NONE</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="decals" value="decaldemon">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">DEMON</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="decals" value="decaldragon">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">DRAGON</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="decals" value="decaldragongreen">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">DRAGON GREEN</span>
+                            </label>
+                             <label class="muestra">
+                                <input class="muestra__input" type="radio" name="decals" value="decaltribal">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">TRIBAL</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="decals" value="decalmonalisa">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">MONA LISA</span>
+                            </label>
+                        </div>
+                     </section>
+                </div>
+                
+
                 <button class="boton ficha__orden" type="button">ORDER 注文</button>
 
             </article>
         </section>
-       
+
 
         <div class="banner" aria-hidden="true">
             <p class="banner__texto banner__texto--amarillo">
-                 影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
-                 影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
-                 影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
-                 影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
-                 影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
-                 影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
+                影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
+                影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
+                影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
+                影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
+                影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
+                影 ✦ 東京の夜を駆け抜けろ ✦ KAGE MOTORS ✦ 速度・スタイル・自由 ✦ BUILD YOUR RIDE ✦
             </p>
         </div>
 
@@ -196,7 +321,7 @@
 
             </div>
         </section>
-       
+
     </footer>
 
 
@@ -206,4 +331,5 @@
 
 
 </body>
+
 </html>

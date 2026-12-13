@@ -234,7 +234,7 @@ entonces hace el translateee*/
     z-index: 1;
     border-bottom: 0.5px solid var(--color-borde);
     color: var(--color-texto);
-    height: 10.937rem;
+    height: 6.5rem;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -258,7 +258,7 @@ entonces hace el translateee*/
     gap: 8rem; /*hay que ponerle gap para que los elementos del flex se separen, si no quedan pegados*/
 }
 .logo{/*nuestro logo*/
-   width: 20%;
+   width: 14%;
     filter: drop-shadow(0 0 0.5rem var(--color-magenta-glow)); /*para poner glow, el primer 0 es desplazamiento horizontal y el segundo vertical, ya el tercer valor es el desenfoque*/
 }
 /*los enlaces de la lista, como estos heredan el estilo predeterminado del navegador, hay que ponerle que el text decoration sea non
@@ -554,35 +554,49 @@ y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
 }
 
 /*Hero Configurator*/
+
+.kanji--config{
+    font-size: 7rem;
+    padding-top: 8rem;
+    left: 0; /*con estos lo mandamos a la esquina*/
+    padding-left: 2rem;
+}
 .hero--configurator{
-    background-image: url('../images/Probando3.png');
+    background-image: url('../images/Probandocasidef.webp');
     background-color: var(--color-negro-suave);
     background-size: cover; /*la imagen se estira para cubrir todo, recortando lo que sobre en vez de deformarse.*/
-    background-position: center; /*el recorte se hace desde el centro.*/
+    background-position: left bottom; /*el recorte se hace desde el centro.*/
     background-repeat: no-repeat; /*que no tilee*/
-    background-blend-mode: color;
+    background-blend-mode: normal;
+    height: 115dvh;
     
     
-    box-shadow: inset 0.5rem 0.5rem 10rem var(--color-negro);
+    
     align-items: flex-end;
     flex-direction: column;
     justify-content: center;
     padding: 0;
 }
 .auto--config{
-    /*left: 5rem;*/
-    top: auto;
-    width:100%;
-
-    
+    top: 0;
+    left: 0;
+    right: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left bottom;
 }
     
 
 .ficha--configurator{
+    
+    
+    
     width: 100%;
     height: auto; /*se adapta al contenido*/
+    max-height: 100rem ;
     max-width: 35rem;
-    margin-top: 11rem;
+    margin-top: 6rem;
     margin-right: 0px;
 }
 .pestanas{/*nuestras pestañas, models,paint,wheels etc*/
@@ -635,13 +649,53 @@ y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
 }
 
 .muestra__circulo{ /*nuestro circulo*/
-    width: 5rem;
-    height: 5rem;
+    width: 4rem;
+    height: 4em;
     border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25); 
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .muestra__nombre{
     font-size: 1rem;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+/*cuando se haga hover en muestra, que acceda al circulo
+la  muestra es el label y el circulo es lit el ciruclo que esta dentro*/
+.muestra:hover .muestra__circulo {
+    transform: scale(1.12);
+    /*se cambia el color del pequeño borde que ya tiene*/
+    border-color: var(--color-blanco);
+    /* Crea un doble aro: uno oscuro pegado al círculo y uno cian brillante por fuera */
+    box-shadow: 
+        0 0 0 3px rgba(10, 12, 18, 0.9),
+        0 0 0 5px var(--color-cyan),
+        0 0 15px var(--color-cyan);
+}
+
+.muestra:hover .muestra__nombre {
+    color: var(--color-cyan);
+    text-shadow: 0 0 8px var(--color-cyan);
+}
+
+/* Cuando ya se hizo click en el input, que vaya 
+/*CON EL + SE LLAMA AL HERMANO, por que el input
+y el ciruclo son ambos hijos de label.
+el + es para el siguiente hermano directo*/
+.muestra__input:checked + .muestra__circulo {
+    transform: scale(1.12);
+    border-color: var(--color-cyan);
+    box-shadow: 
+        0 0 0 3px rgba(10, 12, 18, 0.9),
+        0 0 0 5px var(--color-cyan),
+        0 0 20px var(--color-cyan);
+}
+
+/*Y EL ~ ES EL HERMANO ADYACENTE, POR QUE ESTA MAS ABAJO
+NO ES EL QUE DIRECTAMENTE LE SIGUE*/
+.muestra__input:checked ~ .muestra__nombre {
+    color: var(--color-cyan);
+    font-weight: bold;
 }
 .muestra__circulo--magenta{ background-color: var(--color-magenta); }
 .muestra__circulo--cyan{ background-color: var(--color-cyan); }
