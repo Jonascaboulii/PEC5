@@ -49,14 +49,14 @@
 
         <audio id='audio' src='audio/callme_nrt.mp3'></audio>
         <!--<div id="playList"></div> -->
-        <div id="trackName"></div>
+        <div class="trackName" id="trackName"></div>
         <div class="centro">
             <div class="botones">
                 <button id='previousSong' class="musicbutton">⏮</button>
-                <button id='playButton' class="musicbutton">▶</button>
+                <button class="playButton musicbutton" id='playButton'>▶</button>
                 <button id='nextSong' class="musicbutton">⏭</button>
             </div>
-            <input type='range' id="status" min="0" max="1" step="0.001" value="0">
+            <input type='range' class="status" id="status" min="0" max="1" step="0.001" value="0">
         </div>
         <div class="volumen">
             <button id="volbtn" class="musicbutton">🔊</button>
@@ -71,11 +71,11 @@
 
         <section class="hero hero--configurator">
             <h1 class="kanji kanji--config">影</h1>
-            <img id="imagenauto" class="auto auto--config" src="images/gray.webp">
-            <img id="imagendecals" class="auto auto--config" src="">
+            <img id="imagenauto" class="auto auto--config" src="images/gray-glossy.webp">
+            <img id="imagendecals" class="auto auto--config" src="" style="display: none;">
             <img id="imagenwheels" class="auto auto--config" src="images/classic.webp">
-            <!--<img id="imagenacabado" class="auto auto--config" src="">
-            <img id="imagenaero" class="auto auto--config" src="">-->
+            <img id="imagenaero" class="auto auto--config" src="" style="display: none;">
+            
 
             <article class="ficha ficha--configurator vidrio">
                 <nav class="pestanas">
@@ -139,7 +139,7 @@
                                 <span class="muestra__nombre">WHITE</span>
                             </label>
                             <label class="muestra">
-                                <input class="muestra__input" type="radio" name="color" value="gray">
+                                <input class="muestra__input" type="radio" name="color" value="gray" checked>
                                 <span class="muestra__circulo muestra__circulo--gray"></span>
                                 <span class="muestra__nombre">GRAY</span>
                             </label>
@@ -165,7 +165,7 @@
                                 <span class="muestra__nombre">METALLIC</span>
                             </label>
                             <label class="muestra">
-                                <input class="muestra__input" type="radio" name="acabado" value="glossy">
+                                <input class="muestra__input" type="radio" name="acabado" value="glossy" checked>
                                 <span class="muestra__circulo muestra__circulo--glossy"></span>
                                 <span class="muestra__nombre">GLOSSY</span>
                             </label>
@@ -237,6 +237,21 @@
                                 <input class="muestra__input" type="radio" name="aero" value="gt">
                                 <span class="muestra__circulo muestra__circulo--gray"></span>
                                 <span class="muestra__nombre">GT</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="aero" value="tall">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">TALL</span>
+                            </label>
+                             <label class="muestra">
+                                <input class="muestra__input" type="radio" name="aero" value="gtalt">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">GT-ALT</span>
+                            </label>
+                            <label class="muestra">
+                                <input class="muestra__input" type="radio" name="aero" value="gttres">
+                                <span class="muestra__circulo muestra__circulo--gray"></span>
+                                <span class="muestra__nombre">GT-3</span>
                             </label>
                         </div>
                      </section>

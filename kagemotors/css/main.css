@@ -96,9 +96,11 @@ body{
 }
 /*el div que va a tener el track name que se va a
 instanciar con el js*/
-#trackName{
+.trackName{
+    flex: 1;
     font-size: 1.5rem;
     letter-spacing: 0.04em;
+    margin: 0rem 0rem 0rem 3rem;
     
 }
 /*los botones de play, next etc*/
@@ -111,7 +113,7 @@ instanciar con el js*/
     transition: transform 0.15s, color 0.15s;
 }
 .musicbutton:hover {
-    transform: scale(1.15);
+    transform: scale(1.3);
 }
 /*div con lo que esta en el medio del rep*/
 .centro {
@@ -127,28 +129,24 @@ instanciar con el js*/
     align-items: center;
     gap: 1rem;
 }
-#playButton {
+.playButton {
     width: 3rem;
     height: 3rem;
-    border-radius: 50%;
-    background: var(--color-magenta);
-    color: var(--color-blanco);
-    box-shadow: 0 0 18px var(--color-magenta-glow);
-}
-#playButton:hover {
-    background: var(--color-magenta-glow);
     color: var(--color-blanco);
 }
-#status{
+.status{
     width: 100%;
+    
 }
 .volumen {
     display: flex;
+    flex: 1;
     align-items: center;
     justify-content: flex-end;
     gap: 0.6rem;
+    margin: 0rem 3rem 0rem 0rem;
 }
-#volumen{
+.volumen{
     width: 6.87rem;
     --fill: 100%;  
 }
@@ -176,6 +174,11 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
+    width: 14px;          /* Ancho real para que el mouse la pueda agarrar */
+    height: 14px;         /* Alto real */
+    border-radius: 50%;
+    background: var(--color-cyan); /* Ponle 'transparent' si quieres que no se vea */
+    cursor: pointer;
     
 }
 /*para Firefox???????*/

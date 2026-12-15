@@ -2,8 +2,10 @@
 const playlist = [ /*una constante de arrays de objetos que seria cada cancion
     que va a contener el titulo y el mp3*/
     { title: 'CALL ME - LNRT', src: 'audio/callme_nrt.mp3' }, /*Este es el elemento 0 del array, es decir que va a empezara a contar desde aca*/
-    { title: 'Tellin Me - Simon Doty', src: 'audio/simondoty_tellinme.mp3' },
-    { title: 'Track 3', src: 'audio/3.mp3' }
+    { title: 'TELLIN ME - SIMON DOTY', src: 'audio/simondoty_tellinme.mp3' },
+    { title: 'THE BREAK UP - DAM SWINDLE', src: 'audio/thebreakup_damswindle.mp3' },
+    { title: 'INFINITY - MATTHIAS MEYER', src: 'audio/infinity.mp3' },
+    { title: 'MELODIKA - VINCE WATSON', src: 'audio/melodika.mp3' }
 ];
 
 /*Metemos nuestros elementos de html aca*/
@@ -145,15 +147,6 @@ function paintTracks(track) {
     y que suene esa*/
     trackDiv.addEventListener('click', trackClickHandler);
 
-
-    /*esta funcion la vamos a llamar en el for each de nuestro array 
-    entonces lo va a aplicar por cada cancion que tengamos, y en el html al
-    ejecutarse quedaria asi
-    <div id="playList">
-        <div class="track">Track 1</div>
-        <div class="track">Track 2</div>
-        <div class="track">Track 3</div>
-    </div>*/
 }
 
 /*cuando el audio empezoa a sonar , se muestra el nombre de nuestra cancion*/
@@ -235,7 +228,7 @@ const configuracion = {
     color: 'gray',
     acabado: 'glossy',
     ruedas: 'classic',
-    aero: 'stock',
+    aero: 'none',
     decals: 'none'
 };
 
@@ -249,14 +242,26 @@ const imagenDecals = document.querySelector("#imagendecals");
 /*va a actualizar el objeto del auto*/
 function actualizarAuto() {
     /* Cambia la pintura combinando color + acabado: ej. "images/cyan-glossy.webp" */
-    imagenAuto.src = 'images/' + configuracion.color + '.webp';
+     imagenAuto.src = 'images/' + configuracion.color + "-" + configuracion.acabado + '.webp';
+     imagenAero.src = 'images/' + configuracion.aero + '.webp';
+     imagenDecals.src = 'images/' + configuracion.decals + '.png';
+     imagenWheels.src = 'images/' + configuracion.ruedas + '.webp';
+    
+    if (configuracion.decals === 'none') {
+        imagenDecals.style.display = 'none';
+    } else {
+        imagenDecals.style.display = 'block';
+    }
+    if (configuracion.aero === 'none') {
+        imagenAero.style.display = 'none';
+    } else {
+        imagenAero.style.display = 'block';
+    }
+       
 
-    /* Cambia las demás capas solo si ya pusiste esas etiquetas <img> en tu HTML */
-    /*if (imagenAuto) imagenAuto.src = 'images/base-' + configuracion.model + '.webp';
-    if (imagenAero) imagenAero.src = 'images/aero-' + configuracion.aero + '.webp';*/
-    if (imagenDecals) imagenDecals.src = 'images/' + configuracion.decals + '.png';
-    if (imagenWheels) imagenWheels.src = 'images/' + configuracion.ruedas + '.webp';
 }
+
+    
 
 /*Agarramos TODOS los inputs*/
 const todosLosInputs = document.querySelectorAll('.muestra__input');
