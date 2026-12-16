@@ -7,7 +7,6 @@ const playlist = [ /*una constante de arrays de objetos que seria cada cancion
     { title: 'INFINITY - MATTHIAS MEYER', src: 'audio/infinity.mp3' },
     { title: 'MELODIKA - VINCE WATSON', src: 'audio/melodika.mp3' }
 ];
-
 /*Metemos nuestros elementos de html aca*/
 /*la cancion*/
 const audio = document.getElementById('audio');
@@ -15,8 +14,6 @@ const audio = document.getElementById('audio');
 const playButton = document.getElementById('playButton');
 /*slider de volumen*/
 const volumen = document.getElementById('volumen');
-/*Un div con la playlist*/
-const playListDiv = document.getElementById('playList');
 /*El div que tiene el track name*/
 const trackNameDiv = document.getElementById('trackName');
 /*el slider con la posicion donde va la cancion*/
@@ -30,6 +27,29 @@ const volbtn = document.getElementById("volbtn");
 /*Esta es la variable que va a ser el indice de que cancion esta sonando*/
 /*es let por que va a cambiar*/
 let currentTrack = 0;
+
+/*Un array con todos los botones de las pestañas*/
+const pestanas = document.querySelectorAll('.pestanas__boton');
+/*y otro con todos los paneles correspondientes a cada pestaña*/
+const paneles = document.querySelectorAll('.panel');
+
+/*Un objeto donde se van a guardar todos los datos, el modelo
+el color, ruedas, etc*/
+const configuracion = {
+    /*model: 'r32', Falta poner los otros autos*/
+    color: 'gray',
+    acabado: 'glossy',
+    ruedas: 'classic',
+    aero: 'none',
+    decals: 'none'
+};
+/*Agarramos las immagenes*/
+const imagenAuto = document.querySelector('#imagenauto');
+const imagenWheels = document.querySelector("#imagenwheels");
+const imagenAero = document.querySelector("#imagenaero");
+const imagenDecals = document.querySelector("#imagendecals");
+/*Agarramos TODOS los inputs*/
+const todosLosInputs = document.querySelectorAll('.muestra__input');
 
 /*Nuestras funciones*/
 /*basicamente muestra el nombre de nuestra cancion*/
@@ -122,32 +142,28 @@ function statusHandler() {
     statusRange.style.setProperty('--fill', (statusRange.value * 100) + '%');
 }
 
-/*para clickear una cancion en la lista*/
-/*cada vez */
-function trackClickHandler(e) {
-    const index = Array.from(playListDiv.children).indexOf(e.target);
-    currentTrack = index;
-    audio.src = playlist[currentTrack].src;
-    audio.play();
-    playButton.textContent = '⏸';
-}
-
-/*Muestra la lista en pantalla*/
-/*tiene un parametro que seria para ponerle los objetos del array*/
-function paintTracks(track) {
-    /*creamos un div, que de momento no tiene nada, vacio y no esta en 
-    ningun lado*/
-    const trackDiv = document.createElement('div');
-    /*lo ponemos una clase al div, asi tambien podemos modificarlo
-    en css*/
-    trackDiv.className = 'track';
-    /*el text va a ser el titulo dla song*/
-    trackDiv.textContent = track.title;
-    /*si lo clickeamos se ejectua al clickear la  cancion de la lsita
-    y que suene esa*/
-    trackDiv.addEventListener('click', trackClickHandler);
+/*va a actualizar el objeto del auto*/
+function actualizarAutoHandler() {
+    /* Cambia la pintura combinando color + acabado: ej. "images/cyan-glossy.webp" */
+     imagenAuto.src = 'images/' + configuracion.color + "-" + configuracion.acabado + '.webp';
+     imagenAero.src = 'images/' + configuracion.aero + '.webp';
+     imagenDecals.src = 'images/' + configuracion.decals + '.png';
+     imagenWheels.src = 'images/' + configuracion.ruedas + '.webp';
+    
+    if (configuracion.decals === 'none') {
+        imagenDecals.style.display = 'none';
+    } else {
+        imagenDecals.style.display = 'block';
+    }
+    if (configuracion.aero === 'none') {
+        imagenAero.style.display = 'none';
+    } else {
+        imagenAero.style.display = 'block';
+    }
+       
 
 }
+
 
 /*cuando el audio empezoa a sonar , se muestra el nombre de nuestra cancion*/
 audio.addEventListener('play', playHandler);
@@ -167,25 +183,8 @@ statusRange.addEventListener('input', statusHandler);
 previousSongBt.addEventListener("click", previousSongHandler);
 nextSongBt.addEventListener("click", endTrackHandler);
 volbtn.addEventListener("click", volumeBtnHandler);
-
-/*para cada cancion de nuestro array va a ejercutar el paint tracks
-es decir que lo va a dibujar ahi en la lista*/
-/*el for each solo al llamar a paint tracks pasa como parametro los objetos 
-del array*/
-/*Acá la estamos referenciandoooo!!!! NO la estamos
-invocando , por eso no le pasamos ningun parametro
-se esta invocando cuando le opnemos parentesis
-si no tiene parentesis se esta referenciadn*/
-playlist.forEach(paintTracks);
-
-/*CONFIGURADOR/*
 /*PESTAÑAS/*
-/*Un array con todos los botones de las pestañas*/
-const pestanas = document.querySelectorAll('.pestanas__boton');
-/*y otro con todos los paneles correspondientes a cada pestaña*/
-const paneles = document.querySelectorAll('.panel');
-
-/*con Unfor each vamos a recorrer nuestro array de pestañas*/
+/*con Un for each vamos a recorrer nuestro array de pestañas*/
 pestanas.forEach(function (pestana) {
     /*y le vamos a decir que a cada pestaña( osea a cada boton)
     al clickearse, se ejecute una funcion*/
@@ -217,55 +216,7 @@ pestanas.forEach(function (pestana) {
         });
     });
 });
-
-/* === CAMBIAR COLOR DEL AUTO === */
-
-/*BOTONES Y AUTO*/
-/*Un objeto donde se van a guardar todos los datos, el modelo
-el color, ruedas, etc*/
-const configuracion = {
-    model: 'r32',
-    color: 'gray',
-    acabado: 'glossy',
-    ruedas: 'classic',
-    aero: 'none',
-    decals: 'none'
-};
-
-/*Agarramos las immagenes*/
-const imagenAuto = document.querySelector('#imagenauto');
-const imagenWheels = document.querySelector("#imagenwheels");
-const imagenAcabado = document.querySelector("#imagenacabado");
-const imagenAero = document.querySelector("#imagenaero");
-const imagenDecals = document.querySelector("#imagendecals");
-
-/*va a actualizar el objeto del auto*/
-function actualizarAuto() {
-    /* Cambia la pintura combinando color + acabado: ej. "images/cyan-glossy.webp" */
-     imagenAuto.src = 'images/' + configuracion.color + "-" + configuracion.acabado + '.webp';
-     imagenAero.src = 'images/' + configuracion.aero + '.webp';
-     imagenDecals.src = 'images/' + configuracion.decals + '.png';
-     imagenWheels.src = 'images/' + configuracion.ruedas + '.webp';
-    
-    if (configuracion.decals === 'none') {
-        imagenDecals.style.display = 'none';
-    } else {
-        imagenDecals.style.display = 'block';
-    }
-    if (configuracion.aero === 'none') {
-        imagenAero.style.display = 'none';
-    } else {
-        imagenAero.style.display = 'block';
-    }
-       
-
-}
-
-    
-
-/*Agarramos TODOS los inputs*/
-const todosLosInputs = document.querySelectorAll('.muestra__input');
-
+/*CONFIGURADOR*/
 todosLosInputs.forEach(function (input) {
     /*recorremos todos nuestros inputs con un for each*/
     input.addEventListener('click', function () {
@@ -281,9 +232,24 @@ todosLosInputs.forEach(function (input) {
 
         /* Refresca las imágenes del auto */
         /*acá llamamos a nuestra funcion que actualiza las imagenes del auto*/
-        actualizarAuto();
+        actualizarAutoHandler();
     });
 });
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
 
 
 

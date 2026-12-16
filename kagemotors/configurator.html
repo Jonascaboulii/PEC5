@@ -48,7 +48,6 @@
         <input class="reproductor__check" type="checkbox" id="rep-toggle">
 
         <audio id='audio' src='audio/callme_nrt.mp3'></audio>
-        <!--<div id="playList"></div> -->
         <div class="trackName" id="trackName"></div>
         <div class="centro">
             <div class="botones">
@@ -75,7 +74,7 @@
             <img id="imagendecals" class="auto auto--config" src="" style="display: none;">
             <img id="imagenwheels" class="auto auto--config" src="images/classic.webp">
             <img id="imagenaero" class="auto auto--config" src="" style="display: none;">
-            
+
 
             <article class="ficha ficha--configurator vidrio">
                 <nav class="pestanas">
@@ -83,7 +82,8 @@
                     pero que no cambia ni afecta nada, simplemente, lo podemos llamar
                     despues en js-->
                     <button class="pestanas__boton" type="button" data-panel="models">MODELS</button>
-                    <button class="pestanas__boton pestanas__boton--active" type="button" data-panel="paint">PAINT</button>
+                    <button class="pestanas__boton pestanas__boton--active" type="button"
+                        data-panel="paint">PAINT</button>
                     <button class="pestanas__boton" type="button" data-panel="wheels">WHEELS</button>
                     <button class="pestanas__boton" type="button" data-panel="aero">AERO</button>
                     <button class="pestanas__boton" type="button" data-panel="decals">DECALS</button>
@@ -196,11 +196,11 @@
                         </div>
                     </section>
                 </div>
-                
+
                 <div class="panel" data-panel="models" hidden>
-                     <section class="opciones">
+                    <section class="opciones">
                         <h3 class="opciones__titulo">MODELS</h3>
-                          <div class="opciones__grupo">
+                        <div class="opciones__grupo">
                             <label class="muestra">
                                 <input class="muestra__input" type="radio" name="models" value="nissan" checked>
                                 <span class="muestra__circulo muestra__circulo--gray"></span>
@@ -217,10 +217,10 @@
                                 <span class="muestra__nombre">Mazda RX-7</span>
                             </label>
                         </div>
-                     </section>
+                    </section>
                 </div>
                 <div class="panel" data-panel="aero" hidden>
-                     <section class="opciones">
+                    <section class="opciones">
                         <h3 class="opciones__titulo">AERO</h3>
                         <div class="opciones__grupo">
                             <label class="muestra">
@@ -243,7 +243,7 @@
                                 <span class="muestra__circulo muestra__circulo--gray"></span>
                                 <span class="muestra__nombre">TALL</span>
                             </label>
-                             <label class="muestra">
+                            <label class="muestra">
                                 <input class="muestra__input" type="radio" name="aero" value="gtalt">
                                 <span class="muestra__circulo muestra__circulo--gray"></span>
                                 <span class="muestra__nombre">GT-ALT</span>
@@ -254,10 +254,10 @@
                                 <span class="muestra__nombre">GT-3</span>
                             </label>
                         </div>
-                     </section>
+                    </section>
                 </div>
                 <div class="panel" data-panel="decals" hidden>
-                     <section class="opciones">
+                    <section class="opciones">
                         <h3 class="opciones__titulo">DECALS</h3>
                         <div class="opciones__grupo">
                             <label class="muestra">
@@ -280,7 +280,7 @@
                                 <span class="muestra__circulo muestra__circulo--gray"></span>
                                 <span class="muestra__nombre">DRAGON GREEN</span>
                             </label>
-                             <label class="muestra">
+                            <label class="muestra">
                                 <input class="muestra__input" type="radio" name="decals" value="decaltribal">
                                 <span class="muestra__circulo muestra__circulo--gray"></span>
                                 <span class="muestra__nombre">TRIBAL</span>
@@ -291,9 +291,9 @@
                                 <span class="muestra__nombre">MONA LISA</span>
                             </label>
                         </div>
-                     </section>
+                    </section>
                 </div>
-                
+
 
                 <button class="boton ficha__orden" type="button">ORDER 注文</button>
 

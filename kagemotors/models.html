@@ -43,15 +43,14 @@
         <input class="reproductor__check" type="checkbox" id="rep-toggle">
 
         <audio id='audio' src='audio/callme_nrt.mp3'></audio>
-     <!--<div id="playList"></div> -->
-        <div id="trackName"></div>
+        <div class="trackName" id="trackName"></div>
         <div class="centro">
             <div class="botones">
-                <button id='previousSong' class="musicbutton" >⏮</button>
-                <button id='playButton' class="musicbutton" >▶</button>
-                <button id='nextSong' class="musicbutton" >⏭</button>
+                <button id='previousSong' class="musicbutton">⏮</button>
+                <button class="playButton musicbutton" id='playButton'>▶</button>
+                <button id='nextSong' class="musicbutton">⏭</button>
             </div>
-            <input type='range' id="status" min="0" max="1" step="0.001" value="0">
+            <input type='range' class="status" id="status" min="0" max="1" step="0.001" value="0">
         </div>
         <div class="volumen">
             <button id="volbtn" class="musicbutton">🔊</button>
@@ -59,7 +58,7 @@
         </div>
 
 
-        
+
     </div>
 
     <main>

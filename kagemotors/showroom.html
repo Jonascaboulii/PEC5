@@ -39,6 +39,28 @@
       
       
     </header>
+    <div class="reproductor vidrio vidrio--sinborde">
+        <label class="reproductor__hider" for="rep-toggle">▼</label>
+        <input class="reproductor__check" type="checkbox" id="rep-toggle">
+
+        <audio id='audio' src='audio/callme_nrt.mp3'></audio>
+        <div class="trackName" id="trackName"></div>
+        <div class="centro">
+            <div class="botones">
+                <button id='previousSong' class="musicbutton">⏮</button>
+                <button class="playButton musicbutton" id='playButton'>▶</button>
+                <button id='nextSong' class="musicbutton">⏭</button>
+            </div>
+            <input type='range' class="status" id="status" min="0" max="1" step="0.001" value="0">
+        </div>
+        <div class="volumen">
+            <button id="volbtn" class="musicbutton">🔊</button>
+            <input type='range' id="volumen" min="0" max="1" step="0.001" value="1">
+        </div>
+
+
+
+    </div>
 
     <main>
         <section class="hero hero--models"><!--cambiar cuando tengamos la immagen y las cosas de showroom-->
