@@ -51,6 +51,13 @@ const imagenDecals = document.querySelector("#imagendecals");
 /*Agarramos TODOS los inputs*/
 const todosLosInputs = document.querySelectorAll('.muestra__input');
 
+/*el div del garage en el home*/
+const garage = document.querySelector("#garage");
+/*las imagenes de los modelos en el garage prendidas y apagadas*/
+const lights= document.querySelectorAll(".garage_img--oculta");
+/*la ficha del garage del home*/
+const ficha= document.querySelectorAll(".ficha")
+
 /*Nuestras funciones*/
 /*basicamente muestra el nombre de nuestra cancion*/
 function playHandler() {
@@ -236,6 +243,55 @@ todosLosInputs.forEach(function (input) {
     });
 });
 
+/*cada vez que scrolleamos la ventana*/
+window.addEventListener("scroll",function(){
+    /*nos guardamos la distancia entre el borde de arriba de garage,
+    y la ventana en si, arranca positiva y al ir bajando
+    pasa a ser negativa
+    Empezamos a scrollear la web desde arriba de todo, 
+    y el borde de garage esta super abajo de el borde de la ventana
+    de arriba, al ir bajando se va a acercando
+    en el momento que ambos bordes se tocan
+    es 0*/
+    const arriba=garage.getBoundingClientRect().top;
+    /*con window.innerHeight, nos guardamos el tamaño 
+    de la pantalla, queremos esto, por que cada disp
+    tiene una pantalla distinta, entonces que se adapte
+    /*en mi compu son 911 px*/
+    const pantalla=window.innerHeight;
+    /*al guardarnos este const, en el momento en que
+    arriba sea 0, le hacemos el class list toggle a la imagen
+    de .activa para que prenda las luces*/
+    /*con el arriba<=0 le estamos poniendo ahi mismo una condicion
+    para alternar el toggle*/
+    /*el 0 es el skyline prendido*/
+    lights[0].classList.toggle("activa",arriba<=0);
+    /*el 1 es el toyota apagado*/
+    /*cuando arriba sea menor o igual a -911px(lo que mide mi pantalla)*/
+    /*tonces basicamente hariamos que tengan que bajar una pantalla
+    le tire el *0.82 por que asi se sigue manteniendo las proporciones
+    masomenos igual a como lo tenia antes*/
+    lights[1].classList.toggle("activa",arriba<=-pantalla*0.82);
+    /*el 2 es el toyota prendido*/
+    lights[2].classList.toggle("activa",arriba<=-pantalla*1.09);
+    /*el 3 es el mazda apagado*/
+    lights[3].classList.toggle("activa",arriba<=-pantalla*1.64);
+    /*el 4 es el mazda prendido*/
+    lights[4].classList.toggle("activa",arriba<=-pantalla*1.92);
+    /*ficha skyline*/
+    /*que se active solo entre el 0 y el -750*/
+    ficha[0].classList.toggle("activa",arriba<=0&&arriba>-pantalla*0.82);
+    /*ficha toyota*/
+    /*que se active solo entre el -1000 y el -1500*/
+    ficha[1].classList.toggle("activa",arriba<=-pantalla*1.09&&arriba>-pantalla*1.64);
+    /*con esto que hacemos, basica,ente, hacemos que la ficha solo este
+    mientras esta la imagen con el auto prendido,segun los valores que 
+    puismos arriba/*
+    /*ficha mazda*/
+    ficha[2].classList.toggle("activa",arriba<=-pantalla*1.92);
+    
+
+});
 
 
 

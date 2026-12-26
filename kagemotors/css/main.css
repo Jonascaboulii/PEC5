@@ -6,8 +6,9 @@
     box-sizing: border-box; 
 }
 :root{ /*el root, sirve para crear aca unas variables, que nosotros despues  podemos, llamar y nos ahorramos codigo*/
-    --color-magenta: #FF00F2;
-    --color-magenta-glow: #ff5df7c9;
+    --color-magenta: #ff00f2;
+    --color-magenta-glow: #ff5df783;
+    --color-magenta-glowfuera: #ff5df752;
     --color-cyan: #00F0F0;
     --color-cyan-glow: #00f0f0b6;
     --color-yellow: #FFB800;
@@ -15,6 +16,7 @@
     --color-fondo: #11151B;
     --color-borde: #ff97fa79;
     --color-texto: whitesmoke;
+    --color-texto-glow: rgba(245, 245, 245, 0.459);
     --color-negro: #000000;
     --color-negro-oscuro: rgba(0, 0, 0, 0.85);
     --color-negro-vidrio: rgba(0, 0, 0, 0.822);
@@ -320,35 +322,90 @@ y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
     font-size: 11rem;
     line-height: 0.65;
     color: var(--color-texto);
-    text-shadow: 0 0 0.3rem var(--color-texto);
+    text-shadow: 0 0 0.3rem var(--color-texto-glow);
 }
 .hero__resaltado{/*titulo resaltado*/
     display: block; /*al decirle display block. Deja de ser inline, cuando es inline, basicamente el elemento mide solo lo q mide
     en este caso, como es un texto, el tamaño del teexto va a ser el ancho del elemento, ahora, al pasarlo a  block, basicamente
     pasa a comportarse como un bloque, entonces, ocupa todo el ancho de la pantalla, por eso, pasa a estar abajo, en lugar d la msima
     linea*/
-    color: var(--color-magenta);
-    text-shadow: 0 0 1rem var(--color-magenta-glow);
+   color: var(--color-magenta); /* centro casi blanco */
+    text-shadow:
+        0 0 0.02em var(--color-magenta),  /* núcleo */
+        0 0 0.12em var(--color-magenta-glow),  /* halo */
+        0 0 0.4em  var(--color-magenta-glowfuera);  /* ambiente */
     font-style: italic;
 }
 .hero__subtitulo{/*subtitulo del titulo*/
     font-size:3rem;
     margin-top: 2rem;
     font-style: italic;
-    text-shadow: 0 0 0.2rem var(--color-texto);
+    text-shadow: 0 0 0.2rem var(--color-texto-glow);
 }
 
 /*SECCIÓN CHOOSE YOUR WEAPON*/
+.garage{
+    height: 400vh; /*cuanto mas grande sea esto
+    mas tiempo dura el sticky en pantalla*/
+}
+.garage_img{
+    position:absolute;/*el absolute no nos olvidemoos que
+    SACA las cosas del flujo, no empuja nada ni nada lo empuja
+    es decir, todo puede quedar encimado*/
+    /*además toma como referencia para su posicion
+    al primer padre que no sea static, en este caso
+    el hero--garage que es sticky*/
+    top: 0; /*anclamos a esquina sup izq*/
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.garage_img--oculta{
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+/*el que tenga la clase, garage_img--prendida y ADEMÁS activa
+también*/
+/*al pegar la etiqueta .activa en el js, se activa*/
+.garage_img--oculta.activa{
+    opacity: 1; /*nuestra img de prendida, arranca con la 
+    op en 0. Por lo que se va a estar viendo la img apagada,
+    pero al hacer scroll, vamos a agregarle esta clase
+    a imgprendida para que suba la opacidad y por ende se
+    prenda la luz*/
+    
+}
 .hero--garage{/*fondo,, es un modificador por que usamos el hero de antes tambien*/
-    background-image: url('../images/garage.jpg');
+    background-image: url('../images/skylinemodeloff.webp');
+    position: sticky; /* El sticky se queda pegado solo mientras su padre siga en pantalla.
+   Scroll quieto = altura del padre - altura del hijo
+   (.garage 200vh - .hero--garage 100vh = 100vh pegado) */
+    top: 0;
     align-items: flex-start;
     padding-top: 10rem;
     padding-left: 3rem;
     flex-direction: column;
     gap: 5rem;
+    background-color: var(--color-negro-transparente);
+}
+/*esto es como el before pero al reevés, agrega como una capa
+dentro del hero--garage pero despues de todos los elementos
+que esten adentro
+como después*/
+.hero--garage::after{
+    /*este es necesario apra que funcione*/
+    content: "";
+    position: absolute;
+    inset: 0; /*inset es como poner top:0 left 0 bottom 0 y right 0
+    entonces eso hace que lo estire pa que cubra todo digamos*/
+    /*va de negro y se hace transparente al llegar al 30% de la caja que creamos*/
+    background: linear-gradient(to bottom, var(--color-negro),transparent 30%);
 }
 .hero__titulo--md{/*titulo mediano*/
     font-size: 7rem;
+    position: relative; /*con este hicmos */
+    z-index: 1;
 }
 .kanji{ /*kanji suelto*/
     position: absolute; /*queremos ponerlo en la esquina derecha. Sabemos que el absolute, se posiciona segun el padre que no sea static
@@ -360,10 +417,16 @@ y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
     right: 0; /*con estos lo mandamos a la esquina*/
     top: 0;
     padding-right: 2rem;
+    z-index: 3;
 }
 
 /*FICHA*/
 .ficha{ /*la ficha en si de vidrio*/
+    position: absolute;
+    opacity: 0;
+    /*que se ponga en hidden, asi no puede ser clickeable aun
+    si no tiene opacidad*/
+    visibility: hidden;
     height: auto;
     width: 100%; /*lo hacemos que ocupe el 100% de su padre
     (el hero)*/
@@ -372,8 +435,8 @@ y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding-left: 2rem;
-    padding-top: 1rem;
+    padding-left: 1rem;
+    padding-top: 15rem;
     padding-bottom: 1rem;
     gap: 1rem;
     clip-path: polygon(
@@ -385,7 +448,26 @@ y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
         0% 10%         /* Cierre */
         ); /*cada uno es cada punto de la forma*/
     border-image: linear-gradient(345deg, var(--color-borde-gradiente-1), var(--color-borde-gradiente-2)) 1;
+    transition: opacity 0.6s ease,transform 0.6s ease,visibility 0.6s;
+    /*hace que espere antes de hacer la transicion*/
+    transition-delay: .3s;
+    /*arranca movidito a la izq, para cuando se le agrege
+    activa, se deslice a la derecha*/
+    transform: translateX(-1rem);
         
+}
+
+/*el que tenga ficha y activa y que además esté adentro
+de hero--garage*/
+/*al pegar la etiqueta .activa en el js, se activa*/
+.hero--garage .ficha.activa{
+    opacity: 1; /*nuestra img de prendida, arranca con la 
+    op en 0. Por lo que se va a estar viendo la img apagada,
+    pero al hacer scroll, vamos a agregarle esta clase
+    a imgprendida para que suba la opacidad y por ende se
+    prenda la luz*/
+    transform: translateX(1rem);
+    visibility: visible;
     
 }
 
@@ -593,14 +675,16 @@ y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
 
 .ficha--configurator{
     
-    
-    
+    opacity: 1;
+    visibility: visible;
     width: 100%;
     height: auto; /*se adapta al contenido*/
     max-height: 100rem ;
     max-width: 35rem;
     margin-top: 6rem;
     margin-right: 0px;
+    padding-left: 2rem;
+    padding-top: 1rem;
 }
 .pestanas{/*nuestras pestañas, models,paint,wheels etc*/
     display: flex;
@@ -1175,5 +1259,6 @@ NO ES EL QUE DIRECTAMENTE LE SIGUE*/
     .kanji--footer{
         top: 80%;
     }
+    
 
 }
