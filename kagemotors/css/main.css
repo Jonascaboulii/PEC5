@@ -66,7 +66,9 @@ body{
     font-weight: 900;
     font-style: italic;
     color: var(--color-texto);
-    
+    background-color: var(--color-negro);
+    overflow-x: clip; /*recorta todo lo que sale
+    asi no hay scroll lateral*/
 }
 
 .vidrio{/*material de vidrio, vamos a usar para fichas, y esas cosas*/
@@ -236,7 +238,7 @@ entonces hace el translateee*/
     header , su padre es body que es estatico entonces se va todo para arriba al bloque inicial. Al ser absolute, sale del flujo
     es por eso deja de ocupar espacio en la pagina y no empuja nada hacia abajo, por eso nuestra imagen del hero sube.
      Y al ponerle el z index lo ponemos por encima de nuestra imagen directamente*/
-    z-index: 1;
+    z-index: 2;
     border-bottom: 0.5px solid var(--color-borde);
     color: var(--color-texto);
     height: 6.5rem;
@@ -268,7 +270,7 @@ entonces hace el translateee*/
 }
 /*los enlaces de la lista, como estos heredan el estilo predeterminado del navegador, hay que ponerle que el text decoration sea non
 y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
-.header__item a{/*enlace de cada item*/
+.dir{/*enlace de cada item*/
     text-decoration: none;
     color: var(--color-texto);
     font-size: 2rem;
@@ -276,13 +278,9 @@ y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
     
     
 }
-.header__item a:hover{/*hover de cada enlace*/
+.dir:hover{/*hover de cada enlace*/
     font-size: 2.2rem;
     -webkit-text-stroke: 0.0625rem var(--color-cyan);
-}
-/*al modificador se le suma el elemento, que seria header__item, + lo que tenga --, se suma, y el modificador sobrescribe.*/
-.header__item--active a{/*el enlace activo en el momento*/
-    color: var(--color-cyan);
 }
 .header__item--contacto a{/*el enlace de get in touch, que es distinto*/
     -webkit-text-stroke: 0.0625rem var(--color-magenta);
@@ -292,7 +290,9 @@ y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
     color: var(--color-magenta);
     -webkit-text-stroke: 0.0625rem var(--color-magenta);
 }
-
+.dir--active{
+    color: var(--color-cyan);
+}
 /*HEADER HAMBURGUESA*/
 /* Ocultamos el checkbox y el botón hamburguesa en compu */
 .header__check,
@@ -300,6 +300,24 @@ y el color que queremos y eso, todo acá, si lo ponemos en el body no funca*/
     display: none; /*display none, los desactiva completamente*/
 }
 
+/*el main(contenido) que se va a la izquierda en fade*/
+.contenido.saliendo{
+    opacity: 0;
+    transform: translateX(-3rem);
+}
+/*el main que esta en el centro, el standard que esta siempre
+tiene las transiciones*/
+.contenido{
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    
+}
+/*el main que viene desde la derecha, por lo cual tiene que arrancar
+a la derecha ahi esperando*/
+.contenido.entrando{
+    opacity: 0;
+    transform: translatex(3rem);
+    transition: none;
+}
 
 
 /*HERO*/
@@ -401,6 +419,8 @@ como después*/
     entonces eso hace que lo estire pa que cubra todo digamos*/
     /*va de negro y se hace transparente al llegar al 30% de la caja que creamos*/
     background: linear-gradient(to bottom, var(--color-negro),transparent 30%);
+    /*hace que los clicks lo atravieeseenn*/
+    pointer-events: none;
 }
 .hero__titulo--md{/*titulo mediano*/
     font-size: 7rem;
@@ -417,7 +437,8 @@ como después*/
     right: 0; /*con estos lo mandamos a la esquina*/
     top: 0;
     padding-right: 2rem;
-    z-index: 3;
+    z-index: 1;
+    pointer-events: none;
 }
 
 /*FICHA*/
@@ -562,6 +583,7 @@ de hero--garage*/
     que es elemento boton también ,*/
     font-weight: inherit;
     font-style: inherit;
+    
 }
 
 .boton:hover{ /*hover del TUNE de la ficha*/
@@ -637,6 +659,80 @@ de hero--garage*/
 .hero__resaltado--flecha{
     display: inline;
 }
+/*la ventana en si del carrousel*/
+.carrousel{
+    position: relative;/*para que las flechas se ubiquen respecto a el*/
+    overflow: clip; /*con esto hacemos que todo lo que quede fuer
+    de la ventana se corta*/
+    
+}
+/*la tira del carrousel*/
+.carrousel__tira{
+    /*este es la tira que esta dentro del carrousel, tiene flex
+    en row, para que queden en fila, y claro, en realidad
+    es bastante largo, pero gracias al cut, queda cortado
+    solamente a lo que se vea dentro de la ventana*/
+    display: flex;
+    flex-direction: row;
+    transition: transform 1s ease;
+}
+.carrousel__title{
+    position: absolute;
+    top: 14rem;
+    left: 10rem;
+    z-index: 3;
+}
+.carrousel__contador{
+    font-size: 3rem;
+}
+.carrousel__auto{
+    /*esto es, primero, grow(puede estirarse?), luego shrink(puede encogerse?)
+    y luego cuanto mide de entrada, le damos toda la ventana*/
+    flex: 0 0 100%;
+    position: relative;
+    height: 100vh;
+    opacity: 0.2;
+    transition: opacity 0.6s ease;
+}
+.carrousel__auto.activa {
+    opacity: 1;
+}
+.carrousel__auto img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.carrousel__info {
+    position: absolute;
+    left: 10rem;          /* que no la tape la flecha */
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.carrousel__flecha{
+    position: absolute;
+    top: 40%;
+    z-index: 2;
+    font-size: 4rem;
+    color: var(--color-magenta);
+    text-shadow: 0 0 1rem var(--color-magenta-glow);
+    font-style: normal;
+    background-color: var(--color-negro-transparente);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.carrousel__flecha:hover{
+    transform: scale(1.2);
+}
+.carrousel__flecha--prev{
+    left: 2rem;
+}
+.carrousel__flecha--next{
+    right: 2rem;
+}
+
 
 /*Hero Configurator*/
 
@@ -1035,6 +1131,8 @@ NO ES EL QUE DIRECTAMENTE LE SIGUE*/
     height: 4rem;
     display: flex;
     align-items: center;
+    z-index: 10;
+    
 }
 .banner__texto{/*texto de nuestro banner*/
     white-space: nowrap;/* por defecto, si una linea no entra en una pantalla, pasa a la linea de abajo. con el nowrap, prohibimos eso
